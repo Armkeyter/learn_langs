@@ -1,0 +1,21 @@
+[project]
+name = "Learning multiple languages"
+version = "0.0.0"
+description = "Tool to learn multiple languages."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    {name = "Mykhailo Musiienko", email = "mykhailo.musiienko21@gmail.com"},
+]
+keywords = ["learning","languages"]
+
+
+[tool.ruff]
+# Enable specific rules
+lint.fixable = ["ALL"]
+
+lint.select = [
+    "D101","D103", # docstring
+    "E", "F", "I", "W"  # optional: other categories you want
+]
+
