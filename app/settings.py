@@ -13,6 +13,9 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=env_path, case_sensitive=True)
     DEEPL_API_KEY: str = Field()
     DEEPL_API_URL: str = "https://api-free.deepl.com"
+    USER_AGENT: str = Field()
+    WIKIDATA_WBSEARCHENTITIES_API_ULR: str = Field()
+    WIKIDATA_SEARCH_API_URL: str = Field()
 
 
 settings = Settings()

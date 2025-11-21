@@ -1,8 +1,8 @@
 import certifi
 import httpx
 
-from app.models import TranslatePayload, TranslateResponse, TranslationResult, TranslationItem
-from app.settings import settings
+from models.translation import TranslatePayload, TranslateResponse, TranslationResult, TranslationItem
+from settings import settings
 
 
 async def translate_text(payload: TranslatePayload) -> TranslationResult:

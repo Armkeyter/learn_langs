@@ -1,10 +1,10 @@
-# from app.settings import settings
 import logging
-
 from fastapi import FastAPI, Query
+from models.lexemes import SearchLexemeQuery
+from models.translation import TranslatePayload
+from services.translation import translate_text
+from services.retrieve_details import search_lexeme
 
-from app.models import TranslatePayload
-from app.services.translation import translate_text
 
 logging.basicConfig(
     level=logging.DEBUG,  # show debug and above
@@ -35,3 +35,7 @@ async def translate(
     translated_text = await translate_text(payload)
     return translated_text
 
+@app.post("/search")
+async def search_word(payload: SearchLexemeQuery = Query(..., description="Search word")):
+    search_result = await search_lexeme(payload)
+    return search_result
